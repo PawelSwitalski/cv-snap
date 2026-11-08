@@ -2,8 +2,8 @@
 release: 0.2.1
 intents: [004-application-history, 005-own-cv-in-history]
 created: 2026-11-04T20:40:00Z
-updated: 2026-11-04T19:25:00Z
-status: built
+updated: 2026-11-08T10:35:00Z
+status: released
 ---
 
 # Release 0.2.1
@@ -42,8 +42,8 @@ the 0.2.1 extension, and users don't need to reinstall it.
   - [ ] History-only mode on a second Chrome profile without the helper registered (or with the native-host manifest renamed): Use without the helper → add CV → save → reopen the panel
   - [ ] Set up the helper later from history-only mode → Create my profile from my CV → Generate
   - [ ] Backup in history-only mode → import on a third clean profile → history-only home with the entries
-- [ ] **Checkpoint 2: Staging**: cancel the 0.2.0 review in the Developer Dashboard; upload `cv-snap-0.2.1-chrome-release.zip` (trusted testers; review); `npm publish ./release/cv-snap-host-0.2.1.tgz --tag next`
-- [ ] **Checkpoint 3: Production**: publish the store item (public); `npm dist-tag add cv-snap-host@0.2.1 latest`; GitHub Release `v0.2.1` as Latest (notes: 0.2.0 features + own CV + history-only + the backup compatibility note); note on `v0.2.0`
+- [x] **Checkpoint 2: Staging**: cancel the 0.2.0 review in the Developer Dashboard; upload `cv-snap-0.2.1-chrome-release.zip` (trusted testers; review); `npm publish ./release/cv-snap-host-0.2.1.tgz --tag next`
+- [x] **Checkpoint 3: Production**: publish the store item (public); `npm dist-tag add cv-snap-host@0.2.1 latest`; GitHub Release `v0.2.1` as Latest (notes: 0.2.0 features + own CV + history-only + the backup compatibility note); note on `v0.2.0`
 - [ ] **Checkpoint 4: Monitoring**: as in `monitoring.md`; also watch reports from history-only users and backup sizes
 
 ## Log
