@@ -37,11 +37,11 @@ the 0.2.1 extension, and users don't need to reinstall it.
   - [x] Typecheck, lint, format, `pnpm test` green locally (1412 tests); `pnpm test:e2e` 3/3 at `e569804`
   - [x] Push `main` (user), CI 41879646305 green on attempt 3 (check, e2e incl. the new history-only test, install on Windows, macOS, Ubuntu)
   - [x] `pnpm release:pack` → `release/` (store zip + host tarball); tag `v0.2.1` on `860fc7e` (local, user pushes)
-- [ ] **Dev + verify** (user, on the tester build or unpacked): the 0.2.0 checks, plus:
-  - [ ] Save my CV to history on a real job board: stored CV and Choose another PDF…; title/company prefilled; "Your CV" in History; replace prompts in both directions
-  - [ ] History-only mode on a second Chrome profile without the helper registered (or with the native-host manifest renamed): Use without the helper → add CV → save → reopen the panel
-  - [ ] Set up the helper later from history-only mode → Create my profile from my CV → Generate
-  - [ ] Backup in history-only mode → import on a third clean profile → history-only home with the entries
+- [x] **Dev + verify** (user, on the tester build or unpacked): the 0.2.0 checks, plus:
+  - [x] Save my CV to history on a real job board: stored CV and Choose another PDF…; title/company prefilled; "Your CV" in History; replace prompts in both directions
+  - [x] History-only mode on a second Chrome profile without the helper registered (or with the native-host manifest renamed): Use without the helper → add CV → save → reopen the panel
+  - [x] Set up the helper later from history-only mode → Create my profile from my CV → Generate
+  - [x] Backup in history-only mode → import on a third clean profile → history-only home with the entries
 - [x] **Checkpoint 2: Staging**: cancel the 0.2.0 review in the Developer Dashboard; upload `cv-snap-0.2.1-chrome-release.zip` (trusted testers; review); `npm publish ./release/cv-snap-host-0.2.1.tgz --tag next`
 - [x] **Checkpoint 3: Production**: publish the store item (public); `npm dist-tag add cv-snap-host@0.2.1 latest`; GitHub Release `v0.2.1` as Latest (notes: 0.2.0 features + own CV + history-only + the backup compatibility note); note on `v0.2.0`
 - [ ] **Checkpoint 4: Monitoring**: as in `monitoring.md`; also watch reports from history-only users and backup sizes
