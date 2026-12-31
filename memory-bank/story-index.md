@@ -1,11 +1,11 @@
 # Global Story Index
 
 ## Overview
-- **Total stories**: 79
-- **Planned**: 0
+- **Total stories**: 106
+- **Planned**: 25
 - **Generated**: 0
-- **Completed**: 79
-- **Last updated**: 2026-11-04T20:20:00Z
+- **Completed**: 81
+- **Last updated**: 2026-12-31T14:58:16Z
 
 ---
 
@@ -209,10 +209,10 @@
 
 ## Stories by Status
 
-- **Planned**: 0
+- **Planned**: 25
 - **Generated**: 0
 - **In Progress**: 0
-- **Completed**: 79
+- **Completed**: 81
 
 ### 005-own-cv-in-history
 
@@ -239,3 +239,82 @@
   `memory-bank/intents/005-own-cv-in-history/units/002-history-only-mode/stories/005-privacy-text.md`
 - [x] **006-history-only-e2e** — E2E: history-only mode - Must - bolt `030-history-only-backup` - ✅ COMPLETED
   `memory-bank/intents/005-own-cv-in-history/units/002-history-only-mode/stories/006-history-only-e2e.md`
+
+### 006-readable-saved-page
+
+#### 001-saved-page-view
+
+- [x] **001-styles-in-saved-page** — Styles in saved pages, new and old - Must - bolt `031-saved-page-view` - ✅ COMPLETED
+  `memory-bank/intents/006-readable-saved-page/units/001-saved-page-view/stories/001-styles-in-saved-page.md`
+- [ ] **002-script-added-styles** — Keep styles added by page scripts - Should - bolt `032-saved-page-view` - Planned
+  `memory-bank/intents/006-readable-saved-page/units/001-saved-page-view/stories/002-script-added-styles.md`
+- [ ] **003-reader-view** — Reader view - Must - bolt `032-saved-page-view` - Planned
+  `memory-bank/intents/006-readable-saved-page/units/001-saved-page-view/stories/003-reader-view.md`
+- [x] **004-saved-page-e2e** — E2E: saved page has styles - Must - bolt `031-saved-page-view` - ✅ COMPLETED
+  `memory-bank/intents/006-readable-saved-page/units/001-saved-page-view/stories/004-saved-page-e2e.md`
+
+### 007-cv-templates
+
+#### 001-template-spike
+
+- [ ] **001-rebuild-feasibility** — Can the design be rebuilt well enough? - Must - bolt `033-template-spike` - Planned
+  `memory-bank/intents/007-cv-templates/units/001-template-spike/stories/001-rebuild-feasibility.md`
+
+#### 002-template-core
+
+- [ ] **001-template-format** — Template format - Must - bolt `034-template-core` - Planned
+  `memory-bank/intents/007-cv-templates/units/002-template-core/stories/001-template-format.md`
+- [ ] **002-template-store** — Store templates and drafts - Must - bolt `034-template-core` - Planned
+  `memory-bank/intents/007-cv-templates/units/002-template-core/stories/002-template-store.md`
+- [ ] **003-render-template** — Render a template to preview and PDF - Must - bolt `035-template-core` - Planned
+  `memory-bank/intents/007-cv-templates/units/002-template-core/stories/003-render-template.md`
+- [ ] **004-built-in-template** — The current design as a built-in template - Must - bolt `035-template-core` - Planned
+  `memory-bank/intents/007-cv-templates/units/002-template-core/stories/004-built-in-template.md`
+
+#### 003-template-editor
+
+- [ ] **001-editor-page** — Editor tab with live preview - Must - bolt `036-template-editor` - Planned
+  `memory-bank/intents/007-cv-templates/units/003-template-editor/stories/001-editor-page.md`
+- [ ] **002-design-controls** — Edit the design - Must - bolt `036-template-editor` - Planned
+  `memory-bank/intents/007-cv-templates/units/003-template-editor/stories/002-design-controls.md`
+- [ ] **003-text-and-fact-check** — Edit text, with facts checked - Must - bolt `036-template-editor` - Planned
+  `memory-bank/intents/007-cv-templates/units/003-template-editor/stories/003-text-and-fact-check.md`
+
+#### 004-design-rebuild
+
+- [ ] **001-rebuild-job** — Rebuild job in the helper - Must - bolt `037-design-rebuild` - Planned
+  `memory-bank/intents/007-cv-templates/units/004-design-rebuild/stories/001-rebuild-job.md`
+- [ ] **002-text-and-photo-match** — Complete text and the photo - Must - bolt `037-design-rebuild` - Planned
+  `memory-bank/intents/007-cv-templates/units/004-design-rebuild/stories/002-text-and-photo-match.md`
+- [ ] **003-privacy-notice-v3** — Privacy notice, version 3 - Must - bolt `037-design-rebuild` - Planned
+  `memory-bank/intents/007-cv-templates/units/004-design-rebuild/stories/003-privacy-notice-v3.md`
+- [ ] **004-compare-with-original** — Compare with the original - Must - bolt `038-design-rebuild` - Planned
+  `memory-bank/intents/007-cv-templates/units/004-design-rebuild/stories/004-compare-with-original.md`
+- [ ] **005-corrections-in-words** — Correct it in words - Must - bolt `038-design-rebuild` - Planned
+  `memory-bank/intents/007-cv-templates/units/004-design-rebuild/stories/005-corrections-in-words.md`
+
+#### 005-small-changes
+
+- [ ] **001-change-list** — Ask for changes, not a new CV - Must - bolt `039-small-changes` - Planned
+  `memory-bank/intents/007-cv-templates/units/005-small-changes/stories/001-change-list.md`
+- [ ] **002-check-changes** — Check every change by code - Must - bolt `039-small-changes` - Planned
+  `memory-bank/intents/007-cv-templates/units/005-small-changes/stories/002-check-changes.md`
+- [ ] **003-page-limit** — Never longer than my template - Must - bolt `040-small-changes` - Planned
+  `memory-bank/intents/007-cv-templates/units/005-small-changes/stories/003-page-limit.md`
+- [ ] **004-changes-view** — See and undo changes - Must - bolt `040-small-changes` - Planned
+  `memory-bank/intents/007-cv-templates/units/005-small-changes/stories/004-changes-view.md`
+
+#### 006-templates-integration
+
+- [ ] **001-templates-view** — Templates view - Must - bolt `041-templates-integration` - Planned
+  `memory-bank/intents/007-cv-templates/units/006-templates-integration/stories/001-templates-view.md`
+- [ ] **002-choose-template** — Choose the template for an ad - Must - bolt `041-templates-integration` - Planned
+  `memory-bank/intents/007-cv-templates/units/006-templates-integration/stories/002-choose-template.md`
+- [ ] **003-use-as-template** — Use as template in History - Must - bolt `041-templates-integration` - Planned
+  `memory-bank/intents/007-cv-templates/units/006-templates-integration/stories/003-use-as-template.md`
+- [ ] **004-existing-users** — Update from 0.2.x - Must - bolt `042-templates-integration` - Planned
+  `memory-bank/intents/007-cv-templates/units/006-templates-integration/stories/004-existing-users.md`
+- [ ] **005-templates-in-backup** — Templates in the backup - Must - bolt `042-templates-integration` - Planned
+  `memory-bank/intents/007-cv-templates/units/006-templates-integration/stories/005-templates-in-backup.md`
+- [ ] **006-templates-e2e** — E2E: the template flow - Must - bolt `042-templates-integration` - Planned
+  `memory-bank/intents/007-cv-templates/units/006-templates-integration/stories/006-templates-e2e.md`
