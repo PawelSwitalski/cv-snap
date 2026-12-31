@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { historyEntry } from "../../../test/history-fixtures";
+import { SNAPSHOT_CSP } from "@/features/job-ad/snapshot";
 import { I18nProvider } from "@/lib/i18n/i18n";
 import { formatMessage, type MessageKey } from "@/lib/i18n/messages";
 import { createMemoryStore } from "@/lib/storage/local-store";
@@ -31,10 +32,28 @@ describe("SavedPage", () => {
     expect(frame.getAttribute("sandbox")).toBe(SAVED_PAGE_SANDBOX);
     expect(SAVED_PAGE_SANDBOX).not.toContain("allow-scripts");
     expect(SAVED_PAGE_SANDBOX).not.toContain("allow-same-origin");
-    expect(frame.getAttribute("srcdoc")).toBe("<p>Saved ad</p>");
+    expect(frame.getAttribute("srcdoc")).toContain("<body><p>Saved ad</p></body>");
     expect(
       screen.getByText(en("history_page_banner", SAVED_ON, "https://jobs.example.com/1")),
     ).toBeTruthy();
+  });
+
+  it("gives a page saved by 0.2.1 the current policy, and leaves the stored file alone", async () => {
+    const history = createMemoryHistoryRepository();
+    const old =
+      '<!doctype html>\n<html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" ' +
+      `content="default-src * data: blob:; script-src 'none'"><style>p { color: red }</style></head>` +
+      "<body><p>Saved ad</p></body></html>";
+    await history.put(historyEntry(), { pdf: pdf(), adText: "ad", snapshot: old });
+
+    show(history, historyEntry().adKey);
+
+    const frame = await screen.findByTitle<HTMLIFrameElement>(en("history_page_title"));
+    const shown = new DOMParser().parseFromString(frame.getAttribute("srcdoc") ?? "", "text/html");
+    const policies = [...shown.querySelectorAll("meta[http-equiv]")];
+    expect(policies.map((meta) => meta.getAttribute("content"))).toEqual([SNAPSHOT_CSP]);
+    expect(shown.querySelector("style")?.textContent).toBe("p { color: red }");
+    expect(await history.getSnapshot(historyEntry().adKey)).toBe(old);
   });
 
   it.each([

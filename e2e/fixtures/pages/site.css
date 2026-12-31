@@ -1,0 +1,4 @@
+/* Linked stylesheet of the fixture job ad: its colour is checked in the saved page (bolt 031). */
+h2 {
+  color: rgb(20, 110, 60);
+}

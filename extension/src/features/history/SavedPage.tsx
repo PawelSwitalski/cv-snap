@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { cleanPageHtml } from "@/features/job-ad/snapshot";
 import { useLanguage, useT } from "@/lib/i18n/i18n";
 import type { HistoryEntry } from "./history-entry";
 import type { HistoryRepository } from "./history-repository";
@@ -20,7 +21,11 @@ async function load(history: HistoryRepository, adKey: string): Promise<Loaded> 
   const entry = adKey === "" ? null : await history.get(adKey);
   if (!entry) return { kind: "deleted" };
   const html = entry.snapshot === "saved" ? await history.getSnapshot(adKey) : null;
-  if (html !== null) return { kind: "page", entry, html };
+  if (html !== null) {
+    // Snapshots of 0.2.0 and 0.2.1 (also from a backup) block their own styles: clean them again for
+    // display. The stored file stays as it is.
+    return { kind: "page", entry, html: cleanPageHtml(html, entry.url ?? "") };
+  }
   return { kind: "text", entry, text: (await history.getAdText(adKey)) ?? "" };
 }
 

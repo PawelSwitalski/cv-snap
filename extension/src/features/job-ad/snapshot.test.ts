@@ -10,7 +10,7 @@ const HOSTILE_PAGE = `<!doctype html>
   <base href="https://evil.example/">
   <meta http-equiv="refresh" content="0; url=https://evil.example/">
   <meta http-equiv="Content-Security-Policy" content="script-src *">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/site.css" crossorigin="anonymous">
   <link rel="preload" href="/js/app.js" as="script">
   <link rel="modulepreload" href="/js/mod.js">
   <script>window.ran = "inline";</script>
@@ -67,6 +67,30 @@ describe("cleanPageHtml", () => {
     expect(SNAPSHOT_CSP).toContain("script-src 'none'");
     expect(SNAPSHOT_CSP).toContain("base-uri 'none'");
     expect(SNAPSHOT_CSP).toContain("form-action 'none'");
+  });
+
+  it("allows the page's inline styles but no other inline content", () => {
+    const directives = new Map(
+      SNAPSHOT_CSP.split(";").map((directive) => {
+        const [name = "", ...sources] = directive.trim().split(/\s+/);
+        return [name, sources] as const;
+      }),
+    );
+
+    expect(directives.get("style-src")).toContain("'unsafe-inline'");
+    for (const [name, sources] of directives) {
+      if (name !== "style-src") expect(sources, name).not.toContain("'unsafe-inline'");
+    }
+  });
+
+  it("loads stylesheets without CORS, which the viewer's sandbox would fail", () => {
+    expect(cleaned.querySelector("link[crossorigin]")).toBeNull();
+  });
+
+  it.each([PAGE_URL, ""])("changes nothing when it cleans a snapshot again (url: '%s')", (url) => {
+    const once = cleanPageHtml(HOSTILE_PAGE, PAGE_URL);
+
+    expect(cleanPageHtml(once, url)).toBe(once);
   });
 
   it("removes every event handler, srcdoc and form action", () => {

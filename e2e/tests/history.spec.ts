@@ -1,6 +1,12 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "../harness/fixtures";
-import { backdateHistoryEntry, historyEntries, seedHistoryEntry } from "../harness/history";
+import {
+  backdateHistoryEntry,
+  historyEntries,
+  replaceSnapshot,
+  seedHistoryEntry,
+  storedSnapshot,
+} from "../harness/history";
 
 const TITLE = "Senior Frontend Developer";
 /** The fake provider reads no company, so the row is named after the ad's site. */
@@ -21,6 +27,29 @@ async function openHistory(panel: Page) {
   await panel.getByRole("button", { name: "History", exact: true }).click();
   await expect(panel.getByRole("heading", { name: "History" })).toBeVisible();
   return panel.getByRole("listitem");
+}
+
+/**
+ * Opens the listed entry's saved page and checks that it looks like the fixture ad (one colour from
+ * its `<style>`, one from a `style` attribute, one from its linked stylesheet) and ran no script.
+ */
+async function expectStyledSavedPage(panel: Page): Promise<void> {
+  const viewerPromise = panel.context().waitForEvent("page");
+  await panel.getByRole("button", { name: "Open saved page" }).click();
+  const viewer = await viewerPromise;
+  await viewer.waitForLoadState();
+
+  const saved = viewer.frameLocator('iframe[title="Saved job ad"]');
+  const title = saved.getByRole("heading", { name: TITLE, level: 1 });
+  await expect(title).toBeVisible();
+  await expect(title).toHaveCSS("color", "rgb(10, 88, 160)");
+  await expect(saved.getByText("Przykładowa Firma ·")).toHaveCSS("color", "rgb(90, 60, 20)");
+  await expect(saved.getByRole("heading", { name: "Wymagania" })).toHaveCSS(
+    "color",
+    "rgb(20, 110, 60)",
+  );
+  await expect(saved.locator("#e2e-script-ran")).toHaveCount(0);
+  await viewer.close();
 }
 
 /**
@@ -73,16 +102,23 @@ test("keeps downloaded CVs in History: sent date, saved page, search, retention,
     expect((await historyEntries(serviceWorker))[0]?.sentOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  await test.step("the saved page shows the ad and runs none of its scripts", async () => {
-    const viewerPromise = cvSnap.context.waitForEvent("page");
-    await panel.getByRole("button", { name: "Open saved page" }).click();
-    const viewer = await viewerPromise;
-    await viewer.waitForLoadState();
+  await test.step("the saved page keeps the ad's styles and runs none of its scripts", async () => {
+    await expectStyledSavedPage(panel);
+  });
 
-    const saved = viewer.frameLocator('iframe[title="Saved job ad"]');
-    await expect(saved.getByRole("heading", { name: TITLE, level: 1 })).toBeVisible();
-    await expect(saved.locator("#e2e-script-ran")).toHaveCount(0);
-    await viewer.close();
+  await test.step("a page saved by 0.2.1 gets its styles back; its file isn't rewritten", async () => {
+    const adKey = (await historyEntries(serviceWorker))[0]?.adKey ?? "";
+    // 0.2.1 had no `style-src` in the page's policy and kept `crossorigin` on stylesheet links.
+    const current = await storedSnapshot(serviceWorker, adKey);
+    const old = current
+      .replace("style-src * data: blob: 'unsafe-inline'; ", "")
+      .replace('<link rel="stylesheet"', '<link crossorigin="" rel="stylesheet"');
+    expect(old).not.toContain("style-src");
+    expect(old).toContain("<link crossorigin");
+    await replaceSnapshot(serviceWorker, adKey, old);
+
+    await expectStyledSavedPage(panel);
+    expect(await storedSnapshot(serviceWorker, adKey)).toBe(old);
   });
 
   await test.step("search and the sent filter leave the right rows", async () => {

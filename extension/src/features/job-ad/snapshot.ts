@@ -9,10 +9,14 @@
 /** Larger cleaned snapshots aren't saved (FR-2); the entry keeps the ad text only. */
 export const MAX_SNAPSHOT_BYTES = 5 * 1024 * 1024;
 
-/** First element of the snapshot's `<head>`: no scripts, plugins, frames, `<base>` or forms. */
+/**
+ * First element of the snapshot's `<head>`: no scripts, plugins, frames, `<base>` or forms. Inline
+ * styles need their own `style-src`: without it `default-src` blocks every `<style>` and `style`
+ * attribute, as in snapshots saved by 0.2.0 and 0.2.1 (bolt 031).
+ */
 export const SNAPSHOT_CSP =
-  "default-src * data: blob:; script-src 'none'; object-src 'none'; frame-src 'none'; " +
-  "base-uri 'none'; form-action 'none'";
+  "default-src * data: blob:; style-src * data: blob: 'unsafe-inline'; script-src 'none'; " +
+  "object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";
 
 export type PageSnapshot =
   { status: "saved"; html: string } | { status: "too-large" } | { status: "none" };
@@ -92,13 +96,19 @@ function cleanElement(element: Element, baseUrl: string): void {
   }
 }
 
-/** The cleaned document as HTML (no size check). Exported for tests. */
+/**
+ * The cleaned document as HTML (no size check). Cleaning a snapshot again changes nothing, so the
+ * viewer also uses it to give stored snapshots the current policy.
+ */
 export function cleanPageHtml(html: string, pageUrl: string): string {
   const doc = new DOMParser().parseFromString(html, "text/html");
   for (const element of doc.querySelectorAll(REMOVED_ELEMENTS)) element.remove();
   for (const link of doc.querySelectorAll("link")) {
     const rels = (link.getAttribute("rel") ?? "").toLowerCase().split(/\s+/);
     if (!rels.some((rel) => KEPT_LINK_RELS.has(rel))) link.remove();
+    // The viewer's sandboxed frame has an opaque origin, so a CORS request for a stylesheet fails
+    // unless its server allows any origin; a plain request loads it.
+    link.removeAttribute("crossorigin");
   }
   // SVG can carry script and event handlers too; foreignObject can embed HTML.
   for (const element of doc.querySelectorAll("svg script, svg foreignObject")) element.remove();
@@ -107,15 +117,16 @@ export function cleanPageHtml(html: string, pageUrl: string): string {
     style.textContent = absoluteCss(style.textContent, pageUrl);
   }
 
-  const csp = doc.createElement("meta");
-  csp.setAttribute("http-equiv", "Content-Security-Policy");
-  csp.setAttribute("content", SNAPSHOT_CSP);
-  doc.head.prepend(csp);
   if (!doc.querySelector("meta[charset]")) {
     const charset = doc.createElement("meta");
     charset.setAttribute("charset", "utf-8");
     doc.head.prepend(charset);
   }
+  // Always first, so it covers everything after it.
+  const csp = doc.createElement("meta");
+  csp.setAttribute("http-equiv", "Content-Security-Policy");
+  csp.setAttribute("content", SNAPSHOT_CSP);
+  doc.head.prepend(csp);
   return `<!doctype html>\n${doc.documentElement.outerHTML}`;
 }
 

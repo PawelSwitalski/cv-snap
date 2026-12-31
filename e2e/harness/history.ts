@@ -64,6 +64,47 @@ async function write(serviceWorker: Worker, writes: Write[]): Promise<void> {
   }, writes);
 }
 
+/** The stored page copy of an entry, exactly as saved. */
+export async function storedSnapshot(serviceWorker: Worker, adKey: string): Promise<string> {
+  return serviceWorker.evaluate(
+    async ({ db: name, store, key }) => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const request = indexedDB.open(name);
+        request.onsuccess = () => {
+          resolve(request.result);
+        };
+        request.onerror = () => {
+          reject(request.error ?? new Error("open failed"));
+        };
+      });
+      try {
+        return await new Promise<string>((resolve, reject) => {
+          const request = db.transaction(store).objectStore(store).get(key);
+          request.onsuccess = () => {
+            if (typeof request.result === "string") resolve(request.result);
+            else reject(new Error(`no snapshot ${key}`));
+          };
+          request.onerror = () => {
+            reject(request.error ?? new Error("read failed"));
+          };
+        });
+      } finally {
+        db.close();
+      }
+    },
+    { ...FILES, key: `snapshot:${adKey}` },
+  );
+}
+
+/** Replaces the stored page copy of an entry, e.g. with one as an earlier version saved it. */
+export async function replaceSnapshot(
+  serviceWorker: Worker,
+  adKey: string,
+  html: string,
+): Promise<void> {
+  await write(serviceWorker, [{ ...FILES, key: `snapshot:${adKey}`, value: html }]);
+}
+
 /** Every stored entry's metadata. */
 export async function historyEntries(serviceWorker: Worker): Promise<StoredHistoryEntry[]> {
   return serviceWorker.evaluate(async ({ db: name, store }) => {
