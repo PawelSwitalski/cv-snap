@@ -2,8 +2,8 @@
 release: 0.2.2
 intents: [006-readable-saved-page]
 created: 2027-01-01T12:28:36Z
-updated: 2027-01-01T12:39:58Z
-status: in-progress
+updated: 2027-01-01T15:56:35Z
+status: released
 ---
 
 # Release 0.2.2
@@ -34,10 +34,13 @@ repaired when opened; their stored files are not rewritten.
   - [x] An entry saved by 0.2.0 or 0.2.1 opens with its styles
   - [x] An entry without a saved page opens in Reader view
   - [x] Generate with the 0.2.1 helper installed: no version warning
-- [ ] **Checkpoint 2: Staging** (approved by the user, 2027-01-01): deferred publishing, because the item is public and moving it back to trusted testers means unpublishing it
+- [x] **Checkpoint 2: Staging** (approved by the user, 2027-01-01): deferred publishing, because the item is public and moving it back to trusted testers means unpublishing it
   - [x] Upload `cv-snap-0.2.2-chrome-release.zip` and submit for review with automatic publishing **off** (user); 0.2.1 stays live
-  - [ ] Review passed; publish within 30 days, or the submission goes back to draft
-- [ ] **Checkpoint 3: Production**: publish the store item (public); GitHub Release `v0.2.2` as Latest
+  - [x] Review passed; publish within 30 days, or the submission goes back to draft
+- [ ] **Checkpoint 3: Production**
+  - [x] Store item public (user); Chrome's update service serves 0.2.2
+  - [x] GitHub Release `v0.2.2` published as Latest with the store zip
+  - [ ] Verify the store version (user): it updates to 0.2.2, and a saved ad opens in Original and Reader view
 - [ ] **Checkpoint 4: Monitoring**: as in `monitoring.md`
 
 ## Log
@@ -49,6 +52,7 @@ repaired when opened; their stored files are not rewritten.
 | 2027-01-01 | Packed: zip 0.2.2, no `key`; the manifest differs from 0.2.1 only in the version. 0.2.1 files copied to `release-archive/0.2.1/`, hashes match the 0.2.1 log |
 | 2027-01-01 | All four dev checks passed (user); `main` and tag `v0.2.2` pushed (user); staging approved (user) |
 | 2027-01-01 | Submitted to the store for review (user); release notes drafted in `release/release-notes-0.2.2.md` (local) |
+| 2027-01-01 | Store update public (user), confirmed through Chrome's update service; GitHub Release `v0.2.2` published: https://github.com/PawelSwitalski/cv-snap/releases/tag/v0.2.2 |
 
 ## Artifacts (tag v0.2.2, commit a08ee81)
 
