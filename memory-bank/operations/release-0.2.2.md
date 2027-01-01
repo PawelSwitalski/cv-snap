@@ -2,7 +2,7 @@
 release: 0.2.2
 intents: [006-readable-saved-page]
 created: 2027-01-01T12:28:36Z
-updated: 2027-01-01T12:28:36Z
+updated: 2027-01-01T12:33:38Z
 status: in-progress
 ---
 
@@ -22,14 +22,14 @@ repaired when opened; their stored files are not rewritten.
 
 ## Progress
 
-- [ ] **Checkpoint 1: Build** (approved by the user, 2027-01-01)
+- [x] **Checkpoint 1: Build** (approved by the user, 2027-01-01)
   - [x] `006-readable-saved-page` merged into `main` (fast-forward)
   - [x] Versions 0.2.2: `extension`, `native-host` (+ `HOST_VERSION`), `shared`
   - [x] Typecheck, lint, format, `pnpm test` (1442 tests) and `pnpm test:e2e` (3/3) green locally at `339c196`
-  - [ ] Push `main` (user), CI green
-  - [ ] Copy the 0.2.1 files to `release-archive/0.2.1/` (`release:pack` clears `release/`)
-  - [ ] `pnpm release:pack` → `release/`; local tag `v0.2.2`
-- [ ] **Dev + verify** (user, unpacked release build):
+  - [x] Push `main` (user), CI 53138745892 green on attempt 1 (check, e2e, install on Windows, macOS, Ubuntu)
+  - [x] Copy the 0.2.1 files to `release-archive/0.2.1/` (`release:pack` clears `release/`)
+  - [x] `pnpm release:pack` → `release/`; tag `v0.2.2` on `a08ee81` (local, user pushes)
+- [ ] **Dev + verify** (user, production build loaded unpacked from `extension/.output/chrome-mv3`):
   - [ ] Saved ads from pracuj.pl, justjoin.it, stepstone.de and indeed.com: Original and Reader view
   - [ ] An entry saved by 0.2.0 or 0.2.1 opens with its styles
   - [ ] An entry without a saved page opens in Reader view
@@ -43,3 +43,12 @@ repaired when opened; their stored files are not rewritten.
 | Date | Event |
 |---|---|
 | 2027-01-01 | Build approved (user); extension only, no npm publish. Merged into `main`, versions set to 0.2.2 |
+| 2027-01-01 | `main` pushed (user); CI 53138745892 green on attempt 1 |
+| 2027-01-01 | Packed: zip 0.2.2, no `key`; the manifest differs from 0.2.1 only in the version. 0.2.1 files copied to `release-archive/0.2.1/`, hashes match the 0.2.1 log |
+
+## Artifacts (tag v0.2.2, commit a08ee81)
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `release/cv-snap-0.2.2-chrome-release.zip` | 1,847,008 B | `94e281cc77c1b350f428a8ae38afce1e5ff8b5d5f9328d4336717926ad66aad0` |
+| `release/cv-snap-host-0.2.2.tgz` (not published) | 2,794,467 B | `1eabc3fa643bd0acbaf6cb772d9c92ea8e8e457c4e0b26cd93bd5b4891ce6f63` |
