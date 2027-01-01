@@ -2,7 +2,7 @@
 release: 0.2.2
 intents: [006-readable-saved-page]
 created: 2027-01-01T12:28:36Z
-updated: 2027-01-01T12:36:47Z
+updated: 2027-01-01T12:39:58Z
 status: in-progress
 ---
 
@@ -35,7 +35,7 @@ repaired when opened; their stored files are not rewritten.
   - [x] An entry without a saved page opens in Reader view
   - [x] Generate with the 0.2.1 helper installed: no version warning
 - [ ] **Checkpoint 2: Staging** (approved by the user, 2027-01-01): deferred publishing, because the item is public and moving it back to trusted testers means unpublishing it
-  - [ ] Upload `cv-snap-0.2.2-chrome-release.zip` and submit for review with automatic publishing **off** (user); 0.2.1 stays live
+  - [x] Upload `cv-snap-0.2.2-chrome-release.zip` and submit for review with automatic publishing **off** (user); 0.2.1 stays live
   - [ ] Review passed; publish within 30 days, or the submission goes back to draft
 - [ ] **Checkpoint 3: Production**: publish the store item (public); GitHub Release `v0.2.2` as Latest
 - [ ] **Checkpoint 4: Monitoring**: as in `monitoring.md`
@@ -48,6 +48,7 @@ repaired when opened; their stored files are not rewritten.
 | 2027-01-01 | `main` pushed (user); CI 53138745892 green on attempt 1 |
 | 2027-01-01 | Packed: zip 0.2.2, no `key`; the manifest differs from 0.2.1 only in the version. 0.2.1 files copied to `release-archive/0.2.1/`, hashes match the 0.2.1 log |
 | 2027-01-01 | All four dev checks passed (user); `main` and tag `v0.2.2` pushed (user); staging approved (user) |
+| 2027-01-01 | Submitted to the store for review (user); release notes drafted in `release/release-notes-0.2.2.md` (local) |
 
 ## Artifacts (tag v0.2.2, commit a08ee81)
 
