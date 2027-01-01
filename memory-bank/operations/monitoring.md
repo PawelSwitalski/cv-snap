@@ -33,6 +33,7 @@ Monitoring uses what the platforms show, plus what users report.
 | Several "can't connect" / "host not installed" reports | Host and extension out of step, or `install` not run | Check the README install steps; `doctor` output in the issues; version mismatch → publish a matching host |
 | One OS only (macOS, Linux) | Platform path or Claude Code lookup | Ask for `doctor`; fix bolt; CI job for that OS |
 | "The PDF couldn't be prepared" | Rendering in the browser (see fix bolt 019) | Ask for the red console lines (`describeRenderError` logs WebAssembly messages) |
+| A saved job ad looks wrong (0.2.2+) | The site's styles are blocked, gone or not captured | Ask for the site's name and whether Reader view is fine; reproduce on that site; fix bolt |
 | Store policy email | Listing, permissions or privacy answers | Answer within the deadline; `store/listing.md` holds the justifications |
 | Uninstalls far above installs | Setup too hard, or a broken release | Read reviews and issues; consider a setup fix first |
 
