@@ -31,9 +31,10 @@ async function openHistory(panel: Page) {
 
 /**
  * Opens the listed entry's saved page and checks that it looks like the fixture ad (one colour from
- * its `<style>`, one from a `style` attribute, one from its linked stylesheet) and ran no script.
+ * its `<style>`, one from a `style` attribute, one from its linked stylesheet, two added by its
+ * scripts) and ran no script. Returns the open viewer.
  */
-async function expectStyledSavedPage(panel: Page): Promise<void> {
+async function openStyledSavedPage(panel: Page): Promise<Page> {
   const viewerPromise = panel.context().waitForEvent("page");
   await panel.getByRole("button", { name: "Open saved page" }).click();
   const viewer = await viewerPromise;
@@ -48,8 +49,10 @@ async function expectStyledSavedPage(panel: Page): Promise<void> {
     "color",
     "rgb(20, 110, 60)",
   );
+  await expect(saved.getByText("GraphQL", { exact: true })).toHaveCSS("color", "rgb(120, 30, 90)");
+  await expect(saved.getByRole("article")).toHaveCSS("background-color", "rgb(250, 250, 240)");
   await expect(saved.locator("#e2e-script-ran")).toHaveCount(0);
-  await viewer.close();
+  return viewer;
 }
 
 /**
@@ -103,7 +106,27 @@ test("keeps downloaded CVs in History: sent date, saved page, search, retention,
   });
 
   await test.step("the saved page keeps the ad's styles and runs none of its scripts", async () => {
-    await expectStyledSavedPage(panel);
+    const viewer = await openStyledSavedPage(panel);
+    await viewer.close();
+  });
+
+  await test.step("Reader view shows the ad as text and loads nothing", async () => {
+    const viewer = await openStyledSavedPage(panel);
+    const requests: string[] = [];
+    viewer.on("request", (request) => requests.push(request.url()));
+
+    await viewer.getByRole("button", { name: "Reader view" }).click();
+
+    const reader = viewer.getByRole("main");
+    await expect(reader.getByRole("heading", { name: TITLE, level: 1 })).toBeVisible();
+    await expect(reader.getByRole("heading", { name: "Wymagania", level: 2 })).toBeVisible();
+    await expect(reader.getByRole("listitem").filter({ hasText: "GraphQL" })).toBeVisible();
+    await expect(viewer.locator("iframe")).toBeHidden();
+    expect(requests).toEqual([]);
+
+    await viewer.getByRole("button", { name: "Original" }).click();
+    await expect(viewer.locator("iframe")).toBeVisible();
+    await viewer.close();
   });
 
   await test.step("a page saved by 0.2.1 gets its styles back; its file isn't rewritten", async () => {
@@ -117,7 +140,8 @@ test("keeps downloaded CVs in History: sent date, saved page, search, retention,
     expect(old).toContain("<link crossorigin");
     await replaceSnapshot(serviceWorker, adKey, old);
 
-    await expectStyledSavedPage(panel);
+    const viewer = await openStyledSavedPage(panel);
+    await viewer.close();
     expect(await storedSnapshot(serviceWorker, adKey)).toBe(old);
   });
 

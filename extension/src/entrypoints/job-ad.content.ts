@@ -4,6 +4,7 @@ import {
   MAX_PAGE_TITLE_CHARS,
   type CaptureResult,
 } from "@/features/job-ad/messages";
+import { readPageStyles } from "@/features/job-ad/page-styles";
 import { startPageWatcher } from "@/features/job-ad/page-watcher";
 import { snapshotPage } from "@/features/job-ad/snapshot";
 import { logger } from "@/lib/logger";
@@ -72,7 +73,11 @@ export default defineContentScript({
           result.ok && request.data.withSnapshot !== false
             ? {
                 ...result,
-                snapshot: snapshotPage(document.documentElement.outerHTML, location.href),
+                snapshot: snapshotPage(
+                  document.documentElement.outerHTML,
+                  location.href,
+                  readPageStyles(document),
+                ),
                 pageTitle: document.title.slice(0, MAX_PAGE_TITLE_CHARS),
               }
             : result,

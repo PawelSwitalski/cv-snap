@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { historyEntry } from "../../../test/history-fixtures";
 import { SNAPSHOT_CSP } from "@/features/job-ad/snapshot";
@@ -56,6 +57,38 @@ describe("SavedPage", () => {
     expect(await history.getSnapshot(historyEntry().adKey)).toBe(old);
   });
 
+  it("switches to Reader view and back with the keyboard, keeping the page loaded", async () => {
+    const user = userEvent.setup();
+    const history = createMemoryHistoryRepository();
+    await history.put(historyEntry(), {
+      pdf: pdf(),
+      adText: "Senior Frontend Developer\nWymagania\n- React",
+      snapshot:
+        "<nav>Menu</nav><section><h3>Wymagania</h3><ul><li>React</li></ul></section>" +
+        '<img src="https://jobs.example.com/a.png">',
+    });
+    show(history, historyEntry().adKey);
+    const frame = await screen.findByTitle(en("history_page_title"));
+    const reader = screen.getByRole("button", { name: en("history_page_view_reader") });
+    expect(reader.getAttribute("aria-pressed")).toBe("false");
+
+    reader.focus();
+    await user.keyboard("{Enter}");
+
+    expect(reader.getAttribute("aria-pressed")).toBe("true");
+    const main = screen.getByRole("main");
+    expect(within(main).getByRole("heading", { level: 1 }).textContent).toBe(historyEntry().title);
+    expect(within(main).getByText("Acme")).toBeTruthy();
+    expect(within(main).getByRole("heading", { level: 2, name: "Wymagania" })).toBeTruthy();
+    expect(within(main).getByRole("listitem").textContent).toBe("React");
+    expect(main.querySelector("img, iframe")).toBeNull();
+    expect(main.textContent).not.toContain("Menu");
+
+    await user.click(screen.getByRole("button", { name: en("history_page_view_original") }));
+    expect(screen.queryByRole("main")).toBeNull();
+    expect(screen.getByTitle(en("history_page_title"))).toBe(frame);
+  });
+
   it.each([
     ["too-large", "history_page_too_large"],
     ["none", "history_page_text_only"],
@@ -68,6 +101,7 @@ describe("SavedPage", () => {
     expect(await screen.findByText(en(note))).toBeTruthy();
     expect(screen.getByText("Wymagania: React")).toBeTruthy();
     expect(screen.queryByTitle(en("history_page_title"))).toBeNull();
+    expect(screen.queryByRole("group", { name: en("history_page_view") })).toBeNull();
   });
 
   it("says so for a selection captured without an address", async () => {

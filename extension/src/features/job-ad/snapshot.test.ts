@@ -179,4 +179,52 @@ describe("snapshotPage", () => {
 
     expect(snapshotPage(polish, PAGE_URL)).toEqual({ status: "too-large" });
   });
+
+  describe("with script-added styles", () => {
+    const page =
+      '<html><head><style id="a"></style><style id="b">h2 { color: green }</style></head>' +
+      "<body><p>Ad</p></body></html>";
+
+    function styled(inline: (string | null)[], css = "p { color: blue }") {
+      const snapshot = snapshotPage(page, PAGE_URL, { inline, adopted: [{ css, media: "print" }] });
+      if (snapshot.status !== "saved") throw new Error(snapshot.status);
+      return parse(snapshot.html);
+    }
+
+    it("puts rules back into their <style> and adopted sheets after them", () => {
+      const styles = [
+        ...styled(["h1 { background: url(/bg.png) }", null]).querySelectorAll("style"),
+      ];
+
+      expect(styles.map((style) => style.textContent)).toEqual([
+        "h1 { background: url(https://jobs.example.com/bg.png) }",
+        "h2 { color: green }",
+        "p { color: blue }",
+      ]);
+      expect(styles[2]?.getAttribute("media")).toBe("print");
+    });
+
+    it("leaves the page's own styles alone when the elements don't line up", () => {
+      const doc = styled(["h1 { color: red }"]);
+
+      expect(doc.querySelector("#a")?.textContent).toBe("");
+      expect(doc.querySelector("#b")?.textContent).toBe("h2 { color: green }");
+    });
+
+    it("can't be used to break out of the <style> element", () => {
+      const doc = styled([null, null], 'p::after { content: "</style><img src=x>" }');
+
+      expect(doc.querySelector("img")).toBeNull();
+    });
+
+    it("saves the page without them when they make it larger than 5 MB", () => {
+      const snapshot = snapshotPage(page, PAGE_URL, {
+        inline: ["x".repeat(MAX_SNAPSHOT_BYTES), null],
+        adopted: [],
+      });
+
+      expect(snapshot).toEqual(snapshotPage(page, PAGE_URL));
+      expect(snapshot.status).toBe("saved");
+    });
+  });
 });

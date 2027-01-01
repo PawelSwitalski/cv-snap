@@ -1075,6 +1075,15 @@
   "history_page_text_only": {
     "message": "No copy of this page was saved. Here is the ad text cv-snap read from it."
   },
+  "history_page_view": {
+    "message": "View"
+  },
+  "history_page_view_original": {
+    "message": "Original"
+  },
+  "history_page_view_reader": {
+    "message": "Reader view"
+  },
   "history_page_deleted": {
     "message": "This entry was deleted from your history."
   },

@@ -21,7 +21,7 @@ implemented: true
 
 - [x] **Given** a fixture ad with inline styles, **When** the saved page is opened in Chromium, **Then** a computed colour matches the fixture
 - [x] **Given** an entry with the 0.2.1 policy, **When** it is opened, **Then** the same check passes
-- [ ] **Given** the switch to Reader view, **When** clicked, **Then** the ad's heading and list are visible
+- [x] **Given** the switch to Reader view, **When** clicked, **Then** the ad's heading and list are visible
 
 ## Technical Notes
 

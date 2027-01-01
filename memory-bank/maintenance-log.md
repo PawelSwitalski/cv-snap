@@ -69,3 +69,23 @@
 | memory-bank\intents\006-readable-saved-page\requirements.md | construction | units-defined | Intent has 1 units (0/1 complete) |
 
 ---
+
+## 2026-12-31T15:15:04.517Z - Status Sync
+
+**Triggered by**: status-integrity script
+
+| Artifact | Old Status | New Status | Reason |
+|----------|------------|------------|--------|
+| memory-bank\intents\006-readable-saved-page\units\001-saved-page-view\unit-brief.md | stories-defined | in-progress | Unit has 2 bolts (1/2 complete) |
+
+---
+
+## 2026-12-31T15:15:04.977Z - Status Sync
+
+**Triggered by**: status-integrity script
+
+| Artifact | Old Status | New Status | Reason |
+|----------|------------|------------|--------|
+| memory-bank\intents\006-readable-saved-page\requirements.md | units-defined | construction | Intent has 1 units (0/1 complete) |
+
+---

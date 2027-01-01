@@ -2,11 +2,11 @@
 id: 002-script-added-styles
 unit: 001-saved-page-view
 intent: 006-readable-saved-page
-status: ready
+status: complete
 priority: should
 created: '2026-12-31T14:30:48Z'
 assigned_bolt: 032-saved-page-view
-implemented: false
+implemented: true
 ---
 
 # Story: 002-script-added-styles
@@ -19,10 +19,10 @@ implemented: false
 
 ## Acceptance Criteria
 
-- [ ] **Given** a page styled with `insertRule` and `adoptedStyleSheets`, **When** it is captured, **Then** the snapshot has those rules
-- [ ] **Given** a stylesheet the browser refuses to read, **When** capturing, **Then** its link is kept and capture succeeds
-- [ ] **Given** added rules that push the snapshot over 5 MB, **When** capturing, **Then** the page is saved without them
-- [ ] **Given** any capture, **When** it ends, **Then** the live page's DOM is unchanged
+- [x] **Given** a page styled with `insertRule` and `adoptedStyleSheets`, **When** it is captured, **Then** the snapshot has those rules
+- [x] **Given** a stylesheet the browser refuses to read, **When** capturing, **Then** its link is kept and capture succeeds
+- [x] **Given** added rules that push the snapshot over 5 MB, **When** capturing, **Then** the page is saved without them
+- [x] **Given** any capture, **When** it ends, **Then** the live page's DOM is unchanged
 
 ## Technical Notes
 

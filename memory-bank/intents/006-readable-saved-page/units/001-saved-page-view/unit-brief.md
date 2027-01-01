@@ -2,7 +2,7 @@
 unit: 001-saved-page-view
 intent: 006-readable-saved-page
 phase: inception
-status: stories-defined
+status: complete
 unit_type: frontend
 default_bolt_type: simple-construction-bolt
 created: '2026-12-31T14:30:48Z'
@@ -38,8 +38,8 @@ Fix the saved page policy for new and existing entries, keep script-added styles
 ### Stories
 
 - [x] **001-styles-in-saved-page**: Styles in saved pages, new and old - Must - Complete
-- [ ] **002-script-added-styles**: Keep styles added by page scripts - Should - Planned
-- [ ] **003-reader-view**: Reader view - Must - Planned
+- [x] **002-script-added-styles**: Keep styles added by page scripts - Should - Complete
+- [x] **003-reader-view**: Reader view - Must - Complete
 - [x] **004-saved-page-e2e**: E2E: saved page has styles - Must - Complete
 
 ---
@@ -53,9 +53,9 @@ Fix the saved page policy for new and existing entries, keep script-added styles
 
 ## Success Criteria
 
-- [ ] All acceptance criteria met
-- [ ] Tests passing (`pnpm test`; `pnpm test:e2e` where E2E applies)
-- [ ] Reviewed and approved
+- [x] All acceptance criteria met
+- [x] Tests passing (`pnpm test`; `pnpm test:e2e` where E2E applies)
+- [x] Reviewed and approved
 
 ---
 

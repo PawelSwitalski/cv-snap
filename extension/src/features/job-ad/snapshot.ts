@@ -6,6 +6,9 @@
  * code from running even if something slips through.
  */
 
+import { keptStyleElements, type PageStyles } from "./page-styles";
+import { REMOVED_ELEMENTS } from "./removed-elements";
+
 /** Larger cleaned snapshots aren't saved (FR-2); the entry keeps the ad text only. */
 export const MAX_SNAPSHOT_BYTES = 5 * 1024 * 1024;
 
@@ -20,20 +23,6 @@ export const SNAPSHOT_CSP =
 
 export type PageSnapshot =
   { status: "saved"; html: string } | { status: "too-large" } | { status: "none" };
-
-const REMOVED_ELEMENTS = [
-  "script",
-  "noscript",
-  "iframe",
-  "frame",
-  "frameset",
-  "object",
-  "embed",
-  "applet",
-  "base",
-  "portal",
-  "meta[http-equiv]",
-].join(",");
 
 /** `<link>` relations kept: styling and icons. Preload, prefetch, import etc. are dropped. */
 const KEPT_LINK_RELS = new Set(["stylesheet", "icon", "shortcut", "apple-touch-icon"]);
@@ -96,13 +85,37 @@ function cleanElement(element: Element, baseUrl: string): void {
   }
 }
 
+/** `</style>` inside a rule (e.g. in a `content` string) would end the element early. */
+function asStyleText(css: string): string {
+  return css.replaceAll("</", "<\\/");
+}
+
+/** Puts script-added rules back where they applied: in their `<style>`, adopted sheets last. */
+function addPageStyles(doc: Document, styles: PageStyles): void {
+  const elements = keptStyleElements(doc);
+  // Same page, same order; if the parser saw it differently, a rule could land in the wrong place.
+  if (elements.length === styles.inline.length) {
+    elements.forEach((element, index) => {
+      const css = styles.inline[index];
+      if (css) element.textContent = asStyleText(css);
+    });
+  }
+  for (const { css, media } of styles.adopted) {
+    const element = doc.createElement("style");
+    if (media !== "") element.setAttribute("media", media);
+    element.textContent = asStyleText(css);
+    doc.head.append(element);
+  }
+}
+
 /**
  * The cleaned document as HTML (no size check). Cleaning a snapshot again changes nothing, so the
  * viewer also uses it to give stored snapshots the current policy.
  */
-export function cleanPageHtml(html: string, pageUrl: string): string {
+export function cleanPageHtml(html: string, pageUrl: string, styles?: PageStyles): string {
   const doc = new DOMParser().parseFromString(html, "text/html");
   for (const element of doc.querySelectorAll(REMOVED_ELEMENTS)) element.remove();
+  if (styles) addPageStyles(doc, styles);
   for (const link of doc.querySelectorAll("link")) {
     const rels = (link.getAttribute("rel") ?? "").toLowerCase().split(/\s+/);
     if (!rels.some((rel) => KEPT_LINK_RELS.has(rel))) link.remove();
@@ -130,14 +143,22 @@ export function cleanPageHtml(html: string, pageUrl: string): string {
   return `<!doctype html>\n${doc.documentElement.outerHTML}`;
 }
 
-/** Snapshot of a page for the history (FR-2); never throws, capture must not fail because of it. */
-export function snapshotPage(html: string, pageUrl: string): PageSnapshot {
+function fits(html: string): boolean {
+  return new TextEncoder().encode(html).byteLength <= MAX_SNAPSHOT_BYTES;
+}
+
+/**
+ * Snapshot of a page for the history (FR-2); never throws, capture must not fail because of it.
+ * Script-added styles that would make the page too large are left out.
+ */
+export function snapshotPage(html: string, pageUrl: string, styles?: PageStyles): PageSnapshot {
   try {
-    const cleaned = cleanPageHtml(html, pageUrl);
-    if (new TextEncoder().encode(cleaned).byteLength > MAX_SNAPSHOT_BYTES) {
-      return { status: "too-large" };
+    if (styles) {
+      const styled = cleanPageHtml(html, pageUrl, styles);
+      if (fits(styled)) return { status: "saved", html: styled };
     }
-    return { status: "saved", html: cleaned };
+    const cleaned = cleanPageHtml(html, pageUrl);
+    return fits(cleaned) ? { status: "saved", html: cleaned } : { status: "too-large" };
   } catch {
     return { status: "none" };
   }

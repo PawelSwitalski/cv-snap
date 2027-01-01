@@ -1075,6 +1075,15 @@
   "history_page_text_only": {
     "message": "Kopia tej strony nie została zapisana. Poniżej tekst ogłoszenia odczytany przez cv-snap."
   },
+  "history_page_view": {
+    "message": "Widok"
+  },
+  "history_page_view_original": {
+    "message": "Oryginał"
+  },
+  "history_page_view_reader": {
+    "message": "Widok do czytania"
+  },
   "history_page_deleted": {
     "message": "Ten wpis został usunięty z historii."
   },
