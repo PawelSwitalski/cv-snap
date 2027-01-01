@@ -3,6 +3,7 @@ dist/
 coverage/
 .output/
 release/
+release-archive/
 .wxt/
 *.log
 .env*
